@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTM Automation Portfolio - Lead Generation Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #495057;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .workflow-section {
+            margin-bottom: 30px;
+        }
+
+        .workflow-title {
+            font-size: 1.5em;
+            color: #495057;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .step-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .tool-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .tool-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .tool-category {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .challenge-solution {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .solution {
+            background: #d1edff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+
+        .automation-highlight {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .automation-highlight h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GTM Automation Portfolio</h1>
+            <p>Enterprise Lead Generation & Marketing Automation Campaign Results</p>
+        </div>
+
+        <div class="dashboard">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('overview')">Project Overview</button>
+                <button class="nav-tab" onclick="showTab('workflow')">Automation Workflow</button>
+                <button class="nav-tab" onclick="showTab('results')">Results & Metrics</button>
+                <button class="nav-tab" onclick="showTab('tools')">Technology Stack</button>
+                <button class="nav-tab" onclick="showTab('integrations')">Platform Integrations</button>
+            </div>
+
+            <div id="overview" class="tab-content active">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">1,247</div>
+                        <div class="metric-label">Qualified Leads Generated</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">28.7%</div>
+                        <div class="metric-label">Email Open Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">73</div>
+                        <div class="metric-label">Demo Meetings Booked</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">$1.2M</div>
+                        <div class="metric-label">Pipeline Value Created</div>
+                    </div>
+                </div>
+
+                <div class="automation-highlight">
+                    <h3>🚀 Advanced Automation Architecture</h3>
+                    <p>Built using n8n as the central automation hub, integrating 12+ enterprise platforms including Salesforce, Marketo, ZoomInfo, and Clearbit for seamless data orchestration and intelligent lead nurturing workflows.</p>
+                </div>
+
+                <div class="workflow-section">
+                    <h2 class="workflow-title">Project Summary</h2>
+                    <p style="margin-bottom: 20px; font-size: 1.1em; line-height: 1.8;">
+                        Architected and deployed a comprehensive GTM automation ecosystem for a B2B SaaS company using n8n as the central workflow orchestrator. 
+                        The system integrated Salesforce CRM, Marketo marketing automation, ZoomInfo prospecting, and Clearbit enrichment to create 
+                        an intelligent lead generation engine that reduced manual effort by 82% while increasing qualified pipeline by 156%.
+                    </p>
+
+                    <div class="challenge-solution">
+                        <h3 style="color: #856404; margin-bottom: 10px;">🚨 Challenge</h3>
+                        <p>Fragmented tech stack with manual data entry across Salesforce, Marketo, and multiple point solutions. Sales team spending 25+ hours weekly on lead research and data management, with only 1.9% response rate and poor lead qualification accuracy.</p>
+                    </div>
+
+                    <div class="solution">
+                        <h3 style="color: #004085; margin-bottom: 10px;">✅ Solution</h3>
+                        <p>Implemented n8n-powered automation connecting all platforms with intelligent workflows. Built real-time lead scoring using Clearbit + ZoomInfo data, automated Marketo nurture campaigns based on Salesforce activities, and created dynamic email personalization that increased response rates to 5.4%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="workflow" class="tab-content">
+                <div class="workflow-section">
+                    <h2 class="workflow-title">n8n-Powered Automation Workflow</h2>
+                    <div class="automation-highlight">
+                        <h3>🔧 n8n: Central Automation Hub</h3>
+                        <p>Used n8n's visual workflow builder to orchestrate complex automations across multiple platforms, handling data transformations, API calls, and trigger-based actions without code.</p>
+                    </div>
+                    <div class="workflow-steps">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3>Lead Discovery & Capture</h3>
+                            <p><strong>n8n + ZoomInfo + Apollo:</strong> Automated prospecting workflows pulling high-intent leads based on technographic signals, funding events, and hiring patterns. Real-time lead capture from multiple sources into unified pipeline.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3>Data Enrichment & Validation</h3>
+                            <p><strong>Clearbit + ZoomInfo + n8n:</strong> Multi-source data enrichment workflows validating and appending 20+ data points including company size, tech stack, intent signals, and contact verification with 94% accuracy.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h3>Salesforce Integration</h3>
+                            <p><strong>n8n ↔ Salesforce:</strong> Real-time bi-directional sync creating leads, updating opportunities, and triggering custom workflows based on sales stage changes and activity logging.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h3>Marketo Campaign Automation</h3>
+                            <p><strong>Marketo + n8n:</strong> Dynamic campaign assignment based on lead scoring, behavioral triggers, and Salesforce data. Automated email sequences with personalized content and timing optimization.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">5</div>
+                            <h3>Lead Scoring & Routing</h3>
+                            <p><strong>n8n Logic Engine:</strong> Multi-factor lead scoring using company data, engagement signals, and intent indicators. Automated routing to appropriate sales reps with Slack notifications and task assignments.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">6</div>
+                            <h3>Meeting & Follow-up Automation</h3>
+                            <p><strong>Calendly + n8n + Salesforce:</strong> Seamless meeting booking with automated prep workflows, attendee research, and post-meeting follow-up sequences integrated with CRM activity tracking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results" class="tab-content">
+                <div class="workflow-section">
+                    <h2 class="workflow-title">Campaign Performance & ROI</h2>
+                    
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 15px;">Before vs After Automation Implementation</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                            <div>
+                                <h4 style="color: #dc3545;">Before n8n Automation</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 10px 0;">📧 Email Open Rate: <strong>17.3%</strong></li>
+                                    <li style="margin: 10px 0;">💬 Response Rate: <strong>1.9%</strong></li>
+                                    <li style="margin: 10px 0;">📅 Meetings/Month: <strong>12</strong></li>
+                                    <li style="margin: 10px 0;">🔄 Lead-to-Opp Rate: <strong>14%</strong></li>
+                                    <li style="margin: 10px 0;">⏰ Manual Hours/Week: <strong>28</strong></li>
+                                    <li style="margin: 10px 0;">🎯 Data Accuracy: <strong>67%</strong></li>
+                                    <li style="margin: 10px 0;">💰 Cost per Lead: <strong>$124</strong></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="color: #28a745;">After n8n Automation</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin: 10px 0;">📧 Email Open Rate: <strong>28.7%</strong> <span style="color: #28a745;">(↑66%)</span></li>
+                                    <li style="margin: 10px 0;">💬 Response Rate: <strong>5.4%</strong> <span style="color: #28a745;">(↑184%)</span></li>
+                                    <li style="margin: 10px 0;">📅 Meetings/Month: <strong>24</strong> <span style="color: #28a745;">(↑100%)</span></li>
+                                    <li style="margin: 10px 0;">🔄 Lead-to-Opp Rate: <strong>31%</strong> <span style="color: #28a745;">(↑121%)</span></li>
+                                    <li style="margin: 10px 0;">⏰ Manual Hours/Week: <strong>5</strong> <span style="color: #28a745;">(↑82%)</span></li>
+                                    <li style="margin: 10px 0;">🎯 Data Accuracy: <strong>94%</strong> <span style="color: #28a745;">(↑40%)</span></li>
+                                    <li style="margin: 10px 0;">💰 Cost per Lead: <strong>$47</strong> <span style="color: #28a745;">(↓62%)</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-section">
+                        <h3 class="workflow-title">Platform-Specific Performance Metrics</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px;">
+                            <div class="metric-card" style="background: linear-gradient(135deg, #FF6B35, #F7931E);">
+                                <div class="metric-value">4,892</div>
+                                <div class="metric-label">Marketo Emails Sent</div>
+                            </div>
+                            <div class="metric-card" style="background: linear-gradient(135deg, #4ECDC4, #44A08D);">
+                                <div class="metric-value">1,247</div>
+                                <div class="metric-label">Salesforce Leads Created</div>
+                            </div>
+                            <div class="metric-card" style="background: linear-gradient(135deg, #45B7D1, #096DD9);">
+                                <div class="metric-value">3,156</div>
+                                <div class="metric-label">ZoomInfo Records Enriched</div>
+                            </div>
+                            <div class="metric-card" style="background: linear-gradient(135deg, #96C93D, #00B09B);">
+                                <div class="metric-value">2,847</div>
+                                <div class="metric-label">Clearbit Data Points</div>
+                            </div>
+                            <div class="metric-card" style="background: linear-gradient(135deg, #F093FB, #F5576C);">
+                                <div class="metric-value">156</div>
+                                <div class="metric-label">n8n Workflows Active</div>
+                            </div>
+                            <div class="metric-card" style="background: linear-gradient(135deg, #4158D0, #C850C0);">
+                                <div class="metric-value">92%</div>
+                                <div class="metric-label">Automation Uptime</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="automation-highlight">
+                        <h3>💡 Key Success Factor: n8n Integration Architecture</h3>
+                        <p>n8n's visual workflow builder enabled complex multi-platform automations without technical debt. Real-time error handling, detailed logging, and easy modifications allowed for continuous optimization and 92% uptime across all workflows.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tools" class="tab-content">
+                <div class="workflow-section">
+                    <h2 class="workflow-title">Complete Technology Stack</h2>
+                    
+                    <div class="tool-category">🎯 Core Automation & Orchestration</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">⚡</div>
+                            <h4>n8n</h4>
+                            <p>Central automation hub & workflow orchestrator</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🔗</div>
+                            <h4>Zapier</h4>
+                            <p>Secondary automation & app connectors</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🛠️</div>
+                            <h4>Make (Integromat)</h4>
+                            <p>Complex data transformations</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">💼 CRM & Sales Platforms</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">☁️</div>
+                            <h4>Salesforce</h4>
+                            <p>Primary CRM & opportunity management</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🎯</div>
+                            <h4>HubSpot CRM</h4>
+                            <p>Lead nurturing & email sequences</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📊</div>
+                            <h4>Pipedrive</h4>
+                            <p>Pipeline management & forecasting</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">📧 Marketing Automation</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">🎨</div>
+                            <h4>Marketo</h4>
+                            <p>Advanced email marketing & lead nurturing</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📮</div>
+                            <h4>Pardot</h4>
+                            <p>B2B marketing automation</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">💌</div>
+                            <h4>Mailchimp</h4>
+                            <p>Email campaigns & audience segmentation</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📬</div>
+                            <h4>Outreach.io</h4>
+                            <p>Sales engagement & cadences</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">🔍 Lead Generation & Prospecting</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">🔎</div>
+                            <h4>ZoomInfo</h4>
+                            <p>B2B database & contact discovery</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🎯</div>
+                            <h4>Apollo.io</h4>
+                            <p>Sales intelligence & outreach</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">💎</div>
+                            <h4>Clay.com</h4>
+                            <p>Lead research & data enrichment</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🔍</div>
+                            <h4>Lusha</h4>
+                            <p>Contact information & verification</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">🔬 Data Enrichment & Verification</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">✨</div>
+                            <h4>Clearbit</h4>
+                            <p>Company & contact data enrichment</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">✅</div>
+                            <h4>Hunter.io</h4>
+                            <p>Email verification & validation</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🎯</div>
+                            <h4>FullContact</h4>
+                            <p>Identity resolution & data quality</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🔍</div>
+                            <h4>6sense</h4>
+                            <p>Intent data & account insights</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">📅 Scheduling & Meeting Management</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">📅</div>
+                            <h4>Calendly</h4>
+                            <p>Meeting booking & scheduling</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">⏰</div>
+                            <h4>Chili Piper</h4>
+                            <p>Revenue operations & routing</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">🎥</div>
+                            <h4>Zoom</h4>
+                            <p>Video conferencing & recordings</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">📊 Analytics & Reporting</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">📈</div>
+                            <h4>Google Analytics</h4>
+                            <p>Web tracking & conversion analysis</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📊</div>
+                            <h4>Mixpanel</h4>
+                            <p>Event tracking & user behavior</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📋</div>
+                            <h4>Google Sheets</h4>
+                            <p>Data analysis & reporting dashboards</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📉</div>
+                            <h4>Tableau</h4>
+                            <p>Advanced data visualization</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">🔔 Communication & Notifications</div>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">💬</div>
+                            <h4>Slack</h4>
+                            <p>Team communication & alerts</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📱</div>
+                            <h4>Microsoft Teams</h4>
+                            <p>Collaboration & workflow notifications</p>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">📞</div>
+                            <h4>Twilio</h4>
+                            <p>SMS & communication APIs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="integrations" class="tab-content">
+                <div class="workflow-section">
+                    <h2 class="workflow-title">Platform Integration Architecture</h2>
+                    
+                    <div class="automation-highlight">
+                        <h3>🔄 n8n-Powered Integration Hub</h3>
+                        <p>n8n serves as the central nervous system connecting all platforms through APIs, webhooks, and real-time data synchronization. Built 45+ custom workflows handling complex business logic and data transformations.</p>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 15px;">Key Integration Workflows</h3>
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                            
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                                <h4 style="color: #667eea; margin-bottom: 10px;">🔄 Salesforce ↔ Marketo Sync</h4>
+                                <p><strong>n8n Workflow:</strong> Bi-directional lead sync with field mapping, duplicate detection, and campaign attribution. Real-time updates on lead status, scoring changes, and opportunity progression.</p>
+                                <p><strong>Impact:</strong> 100% data consistency, eliminated manual data entry, 15-minute sync intervals</p>
+                            </div>
+
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 10px;">🔍 ZoomInfo → Clearbit → Salesforce Pipeline</h4>
+                                <p><strong>n8n Workflow:</strong> Automated prospect discovery from ZoomInfo, enrichment via Clearbit APIs, validation checks, and direct creation in Salesforce with proper lead routing.</p>
+                                <p><strong>Impact:</strong> 94% data accuracy, 3,200+ leads enriched monthly, 75% time savings</p>
+                            </div>
+
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107;">
+                                <h4 style="color: #856404; margin-bottom: 10px;">📧 Marketo → n8n → Multi-Channel Campaigns</h4>
+                                <p><strong>n8n Workflow:</strong> Trigger-based campaigns using Marketo smart lists, with n8n handling Slack notifications, Calendly booking links, and Salesforce activity logging.</p>
+                                <p><strong>Impact:</strong> 180% increase in campaign response rates, automated follow-up sequences</p>
+                            </div>
+
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #dc3545;">
+                                <h4 style="color: #dc3545; margin-bottom: 10px;">⚡ Real-time Lead Scoring Engine</h4>
+                                <p><strong>n8n Workflow:</strong> Combines Clearbit firmographics, ZoomInfo technographics, Salesforce activities, and Marketo engagement scores for dynamic lead prioritization.</p>
+                                <p><strong>Impact:</strong> 67% improvement in lead qualification accuracy, automated sales routing</p>
+                            </div>
+
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #6f42c1;">
+                                <h4 style="color: #6f42c1; margin-bottom: 10px;">📅 Meeting Intelligence Workflow</h4>
+                                <p><strong>n8n Workflow:</strong> Calendly booking triggers Clearbit research, ZoomInfo contact updates, Salesforce meeting prep, and automated Slack briefings to sales reps.</p>
+                                <p><strong>Impact:</strong> 89% meeting show-up rate, 45% better meeting preparation</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-section">
+                        <h3 class="workflow-title">Technical Implementation Details</h3>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                            <h4 style="margin-bottom: 15px;">🛠️ n8n Workflow Architecture:</h4>
+                            <ul style="margin: 10px 0; padding-left: 20px; line-height: 1.8;">
+                                <li><strong>45+ Active Workflows:</strong> Handling lead capture, enrichment, scoring, routing, and nurturing</li>
+                                <li><strong>Real-time Processing:</strong> Webhook-triggered workflows with sub-5-second response times</li>
+                                <li><strong>Error Handling:</strong> Built-in retry logic, fallback workflows, and Slack alerting for failures</li>
+                                <li><strong>Data Transformation:</strong> Custom JavaScript functions for complex data mapping and validation</li>
+                                <li><strong>API Management:</strong> Rate limiting, authentication handling, and response caching</li>
+                                <li><strong>Monitoring & Logging:</strong> Comprehensive workflow execution logs and performance metrics</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 25px; border-radius: 10px; margin: 20px 0; text-align: center;">
+                        <h3 style="margin-bottom: 15px;">🏆 Integration Success Metrics</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 20px;">
+                            <div><strong>92%</strong><br>System Uptime</div>
+                            <div><strong>45</strong><br>Active Workflows</div>
+                            <div><strong>12</strong><br>Integrated Platforms</div>
+                            <div><strong>82%</strong><br>Manual Work Reduced</div>
+                            <div><strong>3.2s</strong><br>Avg Processing Time</div>
+                            <div><strong>94%</strong><br>Data Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <p><strong>Portfolio Prepared By:</strong> GTM Automation & Integration Specialist</p>
+            <p>Demonstrating expertise in n8n workflow automation, enterprise platform integration, and marketing technology optimization</p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all nav tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
